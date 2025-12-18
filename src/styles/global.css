@@ -1,0 +1,80 @@
+/* Reset & Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-main);
+    background-color: #Eef0f2;
+    color: var(--color-text-main);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+#root {
+    width: 100%;
+    /* Mobile Default */
+    max-width: var(--mobile-max-width);
+    background-color: var(--color-background);
+    min-height: 100vh;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Desktop Overrides */
+@media (min-width: 1024px) {
+    body {
+        align-items: flex-start;
+        /* Align top instead of center */
+        background-color: var(--color-background);
+        /* Full screen app feel */
+    }
+
+    #root {
+        max-width: none;
+        /* remove mobile constraint */
+        max-width: 1400px;
+        /* Max desktop container */
+        margin: 0 auto;
+        box-shadow: none;
+        flex-direction: row;
+        /* Sidebar Layout */
+    }
+}
+
+/* Typography Utilities */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-text-main);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+}
+
+p {
+    line-height: 1.5;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+}
+
+/* Scrollbar hiding for cleaner mobile look, keep for desktop usually */
+@media (max-width: 1023px) {
+    ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+    }
+}
